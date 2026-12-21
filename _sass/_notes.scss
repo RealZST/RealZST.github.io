@@ -1274,3 +1274,6 @@ html[lang="en"] .note-body .bc-sr li { margin-bottom: 4px; }
 // Slides shown as images: one per row, with a thin frame against the page background.
 .note-body figure.fig.slide { margin: 0 0 18px; }
 .note-body figure.fig.slide img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: 4px; }
+
+// License line at the end of the notes list.
+.note-license { margin: 28px 0 0; font-size: 12.5px; color: var(--color-muted); }

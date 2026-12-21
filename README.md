@@ -33,6 +33,10 @@ Then visit `http://<your-LAN-IP>:4000` from the other device.
 Publications / Projects / Notes pages exist in `_pages/` but are set to
 `published: false` for v1 — re-enable by removing that front-matter line.
 
+## License
+
+The text and figures of the notes (`_notes/`, `_notes_src/`, `assets/notes/`) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Credits
 
 Originally scaffolded from [al-folio](https://github.com/alshedivat/al-folio)
