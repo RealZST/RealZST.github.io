@@ -1,6 +1,6 @@
 ---
 layout: note
-title: "LLM Infra 的逻辑链"
+title: "LLM Infra 逻辑链"
 date: 2026-10-08
 lang: zh
 slug: logic-chain
@@ -8,6 +8,7 @@ summary: "LLM 训练和推理的系统优化围绕三类瓶颈展开：显存、
 permalink: /notes/logic-chain/zh/
 wide: true
 pinned: true
+chapter_title: "总览：三堵墙与瓶颈转移"
 ---
 <div class="bc" markdown="0">
 <span id="llm"></span>
