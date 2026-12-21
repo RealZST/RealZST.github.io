@@ -1266,3 +1266,7 @@ html[lang="en"] .note-body .bc-sr li { margin-bottom: 4px; }
 .note-body sup.cite a { color: inherit; text-decoration: none; border: 0; }
 .note-body sup.cite a:hover { color: var(--tag-color); }
 .note-body .lc-refs li:target { background: color-mix(in oklch, #ffb000 14%, transparent); }
+
+// Slides shown as images: one per row, with a thin frame against the page background.
+.note-body figure.fig.slide { margin: 0 0 18px; }
+.note-body figure.fig.slide img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: 4px; }
