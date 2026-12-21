@@ -29,7 +29,7 @@ layout: default
             {% for c in chapters %}
           <li class="note-item" data-lang="{{ l }}">
             <span class="note-date">{% if l == "en" %}{{ c.date | date: '%b %Y' | upcase }}{% else %}{{ c.date | date: '%Y.%m' }}{% endif %}</span>
-            <a class="note-title" href="{{ c.url | relative_url }}" lang="{{ l }}"><span class="note-chapter">{% if l == "en" %}Chapter {{ c.chapter }}{% else %}第 {{ c.chapter }} 章{% endif %}</span>{{ c.title }}</a>
+            {% assign bk = site.notes | where: "slug", c.book | where: "lang", l | first %}<a class="note-title" href="{{ c.url | relative_url }}" lang="{{ l }}"><span class="note-series">{{ bk.title }}</span><span class="note-chapter">{% if l == "en" %}Chapter {{ c.chapter }}{% else %}第 {{ c.chapter }} 章{% endif %}</span>{{ c.title }}</a>
             {% if c.summary %}<p class="note-summary" lang="{{ l }}">{{ c.summary }}</p>{% endif %}
           </li>
             {% endfor %}
@@ -44,9 +44,9 @@ layout: default
         {% for l in langs %}
           {% if l == "en" %}{% assign n = en | default: zh %}{% else %}{% assign n = zh | default: en %}{% endif %}
           {% assign has_chapters = site.notes | where: "book", n.slug | size %}
-          <li class="note-item" data-lang="{{ l }}">
+          <li class="note-item{% if n.pinned %} pinned{% endif %}" data-lang="{{ l }}">
             <span class="note-date">{% if n.pinned %}<span class="note-pin"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 1.5h6l-1 5 2.5 3h-9l2.5-3zM8 9.5V15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>{% if l == "en" %}PINNED{% else %}置顶{% endif %}</span>{% endif %}{% if l == "en" %}{{ n.date | date: '%b %Y' | upcase }}{% else %}{{ n.date | date: '%Y.%m' }}{% endif %}</span>
-            <a class="note-title" href="{{ n.url | relative_url }}" lang="{{ n.lang }}">{% if has_chapters > 0 %}<span class="note-chapter">{% if l == "en" %}Chapter 0{% else %}第 0 章{% endif %}</span>{% endif %}{{ n.title }}</a>
+            <a class="note-title" href="{{ n.url | relative_url }}" lang="{{ n.lang }}">{% if has_chapters > 0 %}<span class="note-series">{{ n.title }}</span><span class="note-chapter">{% if l == "en" %}Chapter 0{% else %}第 0 章{% endif %}</span>{{ n.chapter_title | default: n.title }}{% else %}{{ n.title }}{% endif %}</a>
             {% if n.summary %}<p class="note-summary" lang="{{ n.lang }}">{{ n.summary }}</p>{% endif %}
           </li>
         {% endfor %}

@@ -15,9 +15,9 @@ CHAPTERS = ["logic-chain", "lc-background", "lc-single-gpu", "lc-data-parallel",
 PUBLIC = "https://realzst.github.io"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 TEXT = {
-    "zh": dict(path="zh/", label="第 {} 章", sep="　", title="LLM Infra 的逻辑链", sub="训练与推理系统：主线与分章",
+    "zh": dict(path="zh/", label="第 {} 章", sep="　", title="LLM Infra 逻辑链", main="总览：三堵墙与瓶颈转移", sub="训练与推理系统：主线与分章",
                draft="审阅稿", toc="目录"),
-    "en": dict(path="", label="Chapter {}", sep="  ", title="The Logic Chain of LLM Infra",
+    "en": dict(path="", label="Chapter {}", sep="  ", title="The Logic Chain of LLM Infra", main="Overview: Three Walls and the Bottleneck Shift",
                sub="Training and inference systems: the main line and its chapters", draft="Review draft", toc="Contents"),
 }
 
@@ -59,6 +59,8 @@ def chapter(site, slug, number, lang):
     t = TEXT[lang]
     page = (site / "notes" / slug / t["path"] / "index.html").read_text()
     title = html.unescape(re.search(r'<h1 class="note-header">(.*?)</h1>', page, re.S).group(1)).strip()
+    if number == 0:                                   # the cover carries the book's title; chapter 0 has its own
+        title = t["main"]
     body = re.search(r'<article class="note-body">(.*?)</article>', page, re.S).group(1)
 
     def link(m):

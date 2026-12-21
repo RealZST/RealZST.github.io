@@ -58,6 +58,8 @@ for lang in ("zh", "en"):
         fm.append("wide: true")
     if meta.get("pinned"):                                     # shown first in the list of notes
         fm.append("pinned: true")
+    if m.get("chapter_title"):                                 # chapter 0 of a book: its title in the list of notes
+        fm.append(f"chapter_title: \"{m['chapter_title']}\"")
     if meta.get("book"):                                       # a chapter: listed under its book, not on its own
         fm += [f"book: {meta['book']}", f"chapter: {meta['chapter']}"]
     fm += ["---", ""]

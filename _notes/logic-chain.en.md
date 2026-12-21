@@ -8,6 +8,7 @@ summary: "System optimization for LLM training and inference addresses three bot
 permalink: /notes/logic-chain/
 wide: true
 pinned: true
+chapter_title: "Overview: Three Walls and the Bottleneck Shift"
 ---
 <div class="bc" markdown="0">
 <span id="llm"></span>

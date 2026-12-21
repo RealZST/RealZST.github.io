@@ -43,6 +43,8 @@
   padding: 14px 0;
   border-bottom: 1px solid var(--color-border);
 }
+// A pinned note: same style as the others, with a wider gap and a darker rule before the dated list.
+.note-item.pinned { padding-bottom: 20px; margin-bottom: 16px; border-bottom-color: var(--color-muted-2); }
 // The footer's rule closes the list, so the last entry shown has none. Each
 // note has an English and a Chinese entry, English first, so the last
 // English entry is second to last.
@@ -74,6 +76,8 @@
   svg { margin-right: 0.35em; vertical-align: -1px; }
 }
 .note-title .note-chapter { margin-right: 0.7em; color: var(--color-primary); }
+// Series label of a book's chapters, before the chapter number: same type as the title, not highlighted.
+.note-title .note-series { margin-right: 0.7em; }
 
 .note-summary {
   font-size: 13.5px;
