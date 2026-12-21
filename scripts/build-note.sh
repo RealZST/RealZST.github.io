@@ -53,7 +53,14 @@ for lang in ("zh", "en"):
     m = meta[lang]
     fm = ["---", "layout: note", f"title: \"{m['title']}\"", f"date: {meta['date']}", f"lang: {lang}",
           f"slug: {slug}", f"summary: \"{m['summary']}\"",
-          f"permalink: /notes/{slug}/" + ("" if lang == "en" else "zh/"), "---", ""]
+          f"permalink: /notes/{slug}/" + ("" if lang == "en" else "zh/")]
+    if meta.get("wide"):                                       # wide text column (chain notes)
+        fm.append("wide: true")
+    if meta.get("pinned"):                                     # shown first in the list of notes
+        fm.append("pinned: true")
+    if meta.get("book"):                                       # a chapter: listed under its book, not on its own
+        fm += [f"book: {meta['book']}", f"chapter: {meta['chapter']}"]
+    fm += ["---", ""]
     out = site / "_notes" / f"{slug}.{lang}.md"
     out.write_text("\n".join(fm) + body)
     print("wrote", out)
